@@ -1,109 +1,63 @@
-import { useState, useEffect, useCallback } from 'react'
-import { profile, socials } from './data.js'
-import { Icon } from './components/Icons.jsx'
-import About from './sections/About.jsx'
+import { profile, photos } from './data.js'
 import Experience from './sections/Experience.jsx'
 import Projects from './sections/Projects.jsx'
 import Publications from './sections/Publications.jsx'
-
-const sections = ['about', 'experience', 'projects', 'publications']
+import Elsewhere from './sections/Elsewhere.jsx'
+import LocalTime from './components/LocalTime.jsx'
 
 export default function App() {
-  const [active, setActive] = useState('about')
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
-
-  const handleScroll = useCallback(() => {
-    for (const id of [...sections].reverse()) {
-      const el = document.getElementById(id)
-      if (el && el.getBoundingClientRect().top < 200) {
-        setActive(id)
-        return
-      }
-    }
-    setActive('about')
-  }, [])
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [handleScroll])
-
-  const handleMouse = useCallback((e) => {
-    setMousePos({ x: e.clientX, y: e.clientY })
-  }, [])
-
   return (
-    <>
-      <div
-        className="pointer-gradient"
-        style={{
-          background: `radial-gradient(600px at ${mousePos.x}px ${mousePos.y}px, rgba(29, 78, 216, 0.15), transparent 80%)`,
-        }}
-        onMouseMove={handleMouse}
-      />
-      <div className="layout" onMouseMove={handleMouse}>
-        {/* Left sidebar */}
-        <header className="sidebar">
-          <div className="sidebar-top">
-            <h1>{profile.name}</h1>
-            <h2>{profile.role}</h2>
-            <p className="tagline">{profile.tagline}</p>
-
-            <nav className="sidebar-nav">
-              {sections.map((s) => (
-                <a
-                  key={s}
-                  href={`#${s}`}
-                  className={active === s ? 'active' : ''}
-                >
-                  {s}
-                </a>
-              ))}
-            </nav>
+    <main className="page">
+      <header className="intro">
+        <div className="col">
+          <div className="hero reveal" style={{ '--i': 0 }}>
+            <h1 className="name">{profile.name}</h1>
+            <p className="role">{profile.role} at Microsoft</p>
           </div>
 
-          <div className="sidebar-socials">
-            {socials.map((s) => (
-              <a
-                key={s.name}
-                href={s.url}
-                target={s.url.startsWith('mailto:') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-                aria-label={s.name}
-                title={s.name}
-              >
-                <Icon name={s.icon} size={22} />
-              </a>
+          <div className="photos reveal" style={{ '--i': 2 }}>
+            {photos.map((ph) => (
+              <figure className="photo" key={ph.src}>
+                <img
+                  src={`${import.meta.env.BASE_URL}${ph.src}`}
+                  alt={ph.alt}
+                  width="640"
+                  height="853"
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
             ))}
           </div>
-        </header>
 
-        {/* Right content */}
-        <main className="content">
-          <About />
-          <Experience />
-          <Projects />
-          <Publications />
+          <div className="about">
+            {profile.about.map((para, i) => (
+              <p key={i} className="reveal" style={{ '--i': i + 3 }}>
+                {para}
+              </p>
+            ))}
+          </div>
+        </div>
+      </header>
 
-          <footer className="footer">
-            <p>
-              Loosely designed in{' '}
-              <a href="https://www.figma.com" target="_blank" rel="noopener noreferrer">Figma</a>{' '}
-              and coded in{' '}
-              <a href="https://code.visualstudio.com" target="_blank" rel="noopener noreferrer">Visual Studio Code</a>.{' '}
-              Built with{' '}
-              <a href="https://react.dev" target="_blank" rel="noopener noreferrer">React</a>{' '}
-              and{' '}
-              <a href="https://vitejs.dev" target="_blank" rel="noopener noreferrer">Vite</a>,{' '}
-              deployed with{' '}
-              <a href="https://pages.github.com" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.{' '}
-              All text is set in the{' '}
-              <a href="https://rsms.me/inter/" target="_blank" rel="noopener noreferrer">Inter</a>{' '}
-              typeface.
-            </p>
-          </footer>
-        </main>
-      </div>
-    </>
+      <Experience />
+      <Projects />
+      <Publications />
+      <Elsewhere />
+
+      <footer className="footer">
+        <div className="col footer-row">
+          <p className="credit">
+            Made by{' '}
+            <a href="https://tirthjivani.in" target="_blank" rel="noopener noreferrer">
+              Tirth Jivani
+            </a>
+          </p>
+          <p className="place">
+            {profile.location} <span aria-hidden="true">·</span> <LocalTime />
+          </p>
+        </div>
+      </footer>
+    </main>
   )
 }

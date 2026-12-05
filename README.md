@@ -1,59 +1,64 @@
-# Urvil Jivani — Portfolio (React)
+# Urvil Jivani
 
-A multi-page personal website built with **React 18 + Vite + React Router**, featuring
-dark/light mode and a fully responsive layout. Client-side routing gives real, separate
-pages: Home, About, Research, Projects, and Contact.
+Personal site of Urvil Jivani, Senior Software Engineer at Microsoft.
 
-## Tech
+Live at [urviljivani.github.io](https://urviljivani.github.io).
 
-- React 18 + Vite (fast dev server, optimized build)
-- React Router v6 (`HashRouter`, so routing works on GitHub Pages with no server config)
-- CSS custom properties for theming — one toggle, remembers your choice + system preference
-- Zero UI/icon libraries; all icons are inline SVG
+## Stack
 
-## Develop locally
+- React 18 and Vite
+- Plain CSS with custom properties, no UI or icon libraries
+- Geist Sans for all text
+- Follows the system light or dark setting
 
-Requires Node 18+.
+## Run locally
+
+Requires Node 18 or later.
 
 ```bash
 npm install
-npm run dev      # start dev server (prints a localhost URL)
-npm run build    # production build into dist/
-npm run preview  # preview the production build
+npm run dev       # start the dev server
+npm run build     # production build into dist/
+npm run preview   # serve the production build
 ```
+
+## Editing content
+
+All text, links and photos live in `src/data.js`:
+
+| Export         | What it controls                                  |
+| -------------- | ------------------------------------------------- |
+| `profile`      | Name, role, about paragraphs, location            |
+| `photos`       | The photo row under the name (files in `public/`) |
+| `experience`   | Jobs: company, role, period, summary, tags, icon  |
+| `projects`     | Projects: name, tagline, summary, tags, icon      |
+| `publications` | Papers: title, venue, year, icon                  |
+| `socials`      | Links in the Elsewhere section                    |
+
+Icons are named in `src/components/Icons.jsx`. Company logos are drawn in the
+text colour, so they appear white in dark mode.
 
 ## Project structure
 
 ```
+public/
+  favicon.svg        UJ monogram
+  og.png             social preview card (1200 x 630)
+  logo-bits.png      BITS Pilani crest, used as a mask
+  *.jpg              photos
 src/
-  main.jsx            # router + route definitions
-  App.jsx             # layout (nav, footer, page outlet, scroll-to-top)
-  data.js             # ALL content — edit here to update the whole site
-  index.css           # theme + styles
-  components/         # Navbar, Footer, ThemeToggle, Icons
-  pages/             # Home, About, Research, Projects, Contact, NotFound
+  App.jsx            page layout: intro, sections, footer
+  data.js            all content
+  index.css          theme, type and layout
+  components/        Section, Item, Icons
+  sections/          Experience, Projects, Publications, Elsewhere
 ```
 
-Update text, links, projects, and publications in **`src/data.js`**.
+## Deploy
 
-## Deploy to GitHub Pages
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site
+and publishes it to GitHub Pages. In the repository settings, set
+**Pages > Build and deployment > Source** to **GitHub Actions**.
 
-Two options:
-
-### A) Automatic (recommended) — GitHub Actions
-
-1. Push this folder to a repo (e.g. `urviljivani007.github.io` or any repo name).
-2. In the repo: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
-3. Push to `main`. The included workflow (`.github/workflows/deploy.yml`) builds and deploys.
-   Your site goes live at `https://urviljivani007.github.io` (user site) or
-   `https://urviljivani007.github.io/<repo>` (project site).
-
-### B) Manual — `gh-pages` branch
-
-```bash
-npm run build
-# publish the dist/ folder to a gh-pages branch with your preferred method
-```
-
-Because `vite.config.js` uses `base: './'` and the app uses `HashRouter`, the same build
-works whether it is served from a domain root or a `/repo` subpath — no extra config needed.
+`vite.config.js` uses `base: './'`, so the same build works at a domain root or
+under a subpath.
